@@ -1,0 +1,67 @@
+
+#include<bits/stdc++.h>
+#include<iostream>
+#include<string>
+
+
+using namespace std;
+
+string getStringEquivalent(int number){
+    string num = "";
+    while(number > 0){
+        num = to_string(number % 10) + num;
+        number /= 10;
+    }
+    
+    return (num != "") ? num : "0";
+}
+
+string getResult(int r, int n){
+    
+    if(r == 0)
+        return "";
+    
+    string ans = "", temp;
+    int index[n];
+    memset(index, -1, sizeof(index));
+    int count = 1;
+    
+    while(r != 0){
+        r = r * 10;
+        temp = "";
+        while(r < n){
+            temp += "0";
+            r = r * 10;
+        }
+    
+        ans += temp;
+       
+        
+        if(index[r % n] != -1){
+            ans = ans.substr(0, index[r % n]) + "(" + ans.substr(index[r % n], count) + ")";
+            break;
+        }
+         ans += getStringEquivalent(r / n);
+            
+        index[r % n] = count - 1;   
+        count += 1;
+        r = r % n;    
+        
+    }
+    
+    return "." + ans;
+}
+
+int main(){
+    
+    int p, q;
+    string result;
+    
+    cout << "Enter 2 integers p and q : ";
+    cin >> p >> q;
+    
+    result = getResult(p % q, q);
+    cout << "Result : " << getStringEquivalent(p / q) << result; 
+    
+    return 0;
+}
